@@ -1,0 +1,104 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #00ADB5;
+    --background-color: #222831;
+    --secondary-background: #393E46;
+    --text-color: #EEEEEE;
+    --card-bg: rgba(57, 62, 70, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #393E46;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Glassmorphism Card Class */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 173, 181, 0.2);
+    border: 1px solid rgba(0, 173, 181, 0.3);
+}
+
+/* Headers */
+h1, h2, h3 {
+    color: var(--primary-color) !important;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(135deg, #00ADB5 0%, #007E85 100%);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 173, 181, 0.3);
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 173, 181, 0.5);
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--background-color);
+    border-right: 1px solid var(--glass-border);
+}
+
+/* Code Blocks */
+code {
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+.stCodeBlock {
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}

@@ -1,0 +1,23 @@
+# Base Image
+FROM {{ image_base }}
+
+# Set working directory
+WORKDIR /app
+
+# Install dependencies
+{% if language == 'Python' %}
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+{% elif language == 'Node.js' %}
+COPY package*.json ./
+RUN npm install
+{% endif %}
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE {{ port }}
+
+# Command to run the application
+CMD ["{{ run_command }}"]
